@@ -104,4 +104,8 @@ curl -X POST http://localhost:3001/api/products \
 
 ## 5. Exam Theory Checkpoints (Q1–Q2)
 
-|
+| Question | Answer |
+| :--- | :--- |
+| Q1. Why is it critical to use different ports for different services during local development, but (as we will see later) less critical when deploying to Kubernetes containers? | **Local VM vs. Kubernetes networking:** On a single VM/host during local development, services share the same network namespace/IP, so binding two processes to the same port causes a port conflict (`EADDRINUSE`). In Kubernetes, each Pod gets its own IP address and containers run in isolated network namespaces, so multiple services can listen on the same container port (e.g., `3000` or `8080`) and be routed/exposed via Kubernetes Services and Ingress without host-port collisions. |
+| Q2. Why do we return HTTP 400 (Bad Request) for validation errors instead of HTTP 500 (Internal Server Error)? | **Client error vs. server failure:** Validation errors (missing fields, invalid types, non-positive price) happen because the **client** sent invalid input (`4xx` client error -> `400 Bad Request`). `500 Internal Server Error` indicates an unexpected **server/code/infrastructure fault** (`5xx`), and returning `400` tells the client to fix its request rather than treating bad input as a server crash. |
+````[cite: 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
